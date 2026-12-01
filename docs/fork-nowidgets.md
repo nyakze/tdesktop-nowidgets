@@ -94,6 +94,14 @@ gh secret set TDESKTOP_API_HASH   # значение вводится в prompt
 Сборка запускается на пуш в ветку (или вручную: Actions → Linux./Windows./macOS. → Run workflow).
 Готовые бинарники — в артефактах запуска (хранятся 30 дней).
 
+Апстримные обслуживающие workflow в форке отключены на уровне репозитория
+(`gh workflow disable`): `Lock Threads`, `Close stale issues and PRs`,
+`Unused styles updater`, `User-agent updater`, `Master branch updater`,
+`Publish to WinGet`, `PR evidence check` и `Docker.` (последний собирал и пушил
+образ `centos_env` в ghcr, хотя Linux-сборка строит свой образ локально).
+Dependabot отключён удалением `.github/dependabot.yml`. Активны только
+сборки (`Linux.`, `Windows.`, `MacOS.`) и `Make release.`.
+
 Для личного использования достаточно Actions: локальная сборка нужна только если хотите
 собирать без CI (см. выше) — она требует ~40 GB диска и много часов.
 
